@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AirScope — live global air quality: US EPA AQI for major cities from Open-Meteo, ranked worst to cleanest." />
+    <title>AirScope — live global air quality</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar">
+      <div class="brand">
+        <h1>AirScope</h1>
+        <p class="tagline">Live global air quality · US EPA AQI · Open-Meteo</p>
+      </div>
+      <div class="controls">
+        <span id="status-badge" class="status-badge" data-state="loading">
+          <span class="visually-hidden">Data status: </span><span id="status-text">Updating…</span>
+        </span>
+        <button id="refresh-btn" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <p id="live-region" class="visually-hidden" role="status"></p>
+      <p id="error-region" class="visually-hidden" role="alert"></p>
+
+      <section class="summary" aria-labelledby="sum-h">
+        <h2 id="sum-h" class="visually-hidden">Summary</h2>
+        <div class="card">
+          <p class="k">Most polluted</p>
+          <p class="big"><span id="worst-aqi" data-cat="good">—</span></p>
+          <p class="sub"><span id="worst-city">—</span> · <span id="worst-cat"></span></p>
+        </div>
+        <div class="card">
+          <p class="k">Cleanest</p>
+          <p class="big-sm" id="best-city">—</p>
+        </div>
+        <div class="card">
+          <p class="k">Updated</p>
+          <p class="big-sm" id="updated">—</p>
+        </div>
+      </section>
+
+      <section class="ranking" aria-labelledby="rank-h">
+        <h2 id="rank-h">City rankings</h2>
+        <div class="table-wrap" role="region" aria-labelledby="rank-h">
+          <table class="aqi">
+            <caption class="visually-hidden">Major cities ranked by US EPA Air Quality Index, worst air first.</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="col-rank"><span class="visually-hidden">Rank</span><span aria-hidden="true">#</span></th>
+                <th scope="col">City</th>
+                <th scope="col">AQI</th>
+                <th scope="col">Main pollutant</th>
+                <th scope="col" class="col-num">PM2.5 (µg/m³)</th>
+                <th scope="col" class="col-num">PM10 (µg/m³)</th>
+              </tr>
+            </thead>
+            <tbody id="aqi-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="legend-wrap" aria-labelledby="leg-h">
+        <h2 id="leg-h">AQI scale</h2>
+        <ul class="legend">
+          <li><span class="sw" style="background:#1a7d5a" aria-hidden="true"></span> 0–50 Good</li>
+          <li><span class="sw" style="background:#f2c200" aria-hidden="true"></span> 51–100 Moderate</li>
+          <li><span class="sw" style="background:#e07b00" aria-hidden="true"></span> 101–150 Unhealthy for sensitive groups</li>
+          <li><span class="sw" style="background:#c62f2f" aria-hidden="true"></span> 151–200 Unhealthy</li>
+          <li><span class="sw" style="background:#8b3a9c" aria-hidden="true"></span> 201–300 Very unhealthy</li>
+          <li><span class="sw" style="background:#7a1228" aria-hidden="true"></span> 301+ Hazardous</li>
+        </ul>
+        <p class="note">AQI computed client-side from PM2.5 and PM10 via the US EPA breakpoint tables. Concentrations are modelled hourly values from Open-Meteo.</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
